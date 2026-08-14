@@ -1,9 +1,9 @@
 /**
  * @author @hopsyder
  * @organization Nexus Partners
- * @description Landing Page - Parole d'Aîné
+ * @description Landing Page - Parole d'Aîné (Haute Couture & Anti-Overlap Architecture)
  * @created 2026-01-16
- * @updated 2026-01-16
+ * @updated 2026-08-14
  * 🌐 ceo.nexuspartners.xyz
  * 📧 daoudaabassichristian@gmail.com
  */
@@ -17,6 +17,7 @@ import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/sections/HeroSection';
 import Marquee from '@/components/sections/Marquee';
 import FeaturedSection from '@/components/sections/FeaturedSection';
+import HeritageStorySection from '@/components/sections/HeritageStorySection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import WhatsAppButton from '@/components/ui/WhatsAppButton';
 import CustomCursor from '@/components/ui/CustomCursor';
@@ -26,10 +27,9 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate loading time for 3D and assets
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 3000);
+    }, 1800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -41,10 +41,11 @@ export default function Home() {
 
       <CustomCursor />
       <Header />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <Marquee />
         <FeaturedSection />
+        <HeritageStorySection />
         <ServicesSection />
       </main>
       <Footer />

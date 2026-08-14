@@ -1,9 +1,9 @@
 /**
  * @author @hopsyder
  * @organization Nexus Partners
- * @description Simple structured footer with two-row grid layout
+ * @description Premium Footer Component with Anti-Overlap Protection & Champagne Gold Aesthetic
  * @created 2026-01-19
- * @updated 2026-01-19
+ * @updated 2026-08-14
  * 🌐 ceo.nexuspartners.xyz
  * 📧 daoudaabassichristian@gmail.com
  */
@@ -32,41 +32,47 @@ export default function Footer() {
     ];
 
     return (
-        <footer className="relative bg-[#050505] text-white border-t border-white/5 pt-24 pb-12 overflow-hidden">
-            {/* Background Massive Text */}
-            <div className="absolute bottom-[-5%] left-1/2 -translate-x-1/2 pointer-events-none select-none w-full opacity-[0.02]">
-                <h2 className="text-[25vw] font-black leading-none text-white tracking-tighter whitespace-nowrap text-center">
+        <footer className="relative bg-[#070709] text-white border-t border-[#D4AF37]/20 pt-20 md:pt-28 pb-12 overflow-hidden select-none">
+            {/* Massive Background Watermark */}
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none select-none w-full opacity-[0.03]">
+                <h2 className="font-luxury text-[20vw] font-bold leading-none text-white tracking-tighter whitespace-nowrap text-center">
                     PAROLE D&apos;AÎNÉ
                 </h2>
             </div>
 
-            <div className="container relative z-10">
-                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 md:gap-12 lg:gap-8 mb-24 md:mb-32">
-                    {/* Column 1: Brand & About */}
-                    <div className="space-y-8 col-span-2 md:col-span-1">
-                        <div>
-                            <span className="text-xl font-condensed font-black tracking-tighter uppercase">
-                                Parole d&apos;Aîné<span className="text-white/20">.</span>
+            <div className="container mx-auto relative z-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 mb-16 md:mb-24">
+                    
+                    {/* Column 1: Brand Info */}
+                    <div className="space-y-4 col-span-1 md:col-span-1">
+                        <Link href="/" className="inline-block">
+                            <span className="font-luxury text-2xl font-bold tracking-tight text-white uppercase">
+                                Parole d&apos;Aîné<span className="text-[#D4AF37]">.</span>
                             </span>
-                        </div>
-                        <p className="text-sm text-white/40 leading-relaxed font-mono max-w-xs">
+                        </Link>
+                        <p className="text-xs text-[#A39E93] leading-relaxed font-sans-clean max-w-xs">
                             {t.footer.aboutDescription}
                         </p>
+                        <span className="text-[10px] font-mono text-[#D4AF37] tracking-widest uppercase block pt-2">
+                            Abomey-Calavi • Bénin
+                        </span>
                     </div>
 
-                    {/* Column 2: Quick Links */}
-                    <div className="space-y-8 col-span-1">
-                        <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/20">MENU</h4>
-                        <ul className="footer-nav-list">
-                            {footerLinks.map((link) => (
+                    {/* Column 2: Navigation Links */}
+                    <div className="space-y-4 col-span-1">
+                        <h4 className="text-[10px] font-bold font-mono uppercase tracking-[0.35em] text-[#D4AF37]">
+                            NAVIGATION
+                        </h4>
+                        <ul className="space-y-3">
+                            {footerLinks.map((link, idx) => (
                                 <li key={link.name}>
                                     <Link
                                         href={link.href}
-                                        className="group flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"
+                                        className="group inline-flex items-center gap-2 text-xs text-[#A39E93] hover:text-white transition-colors uppercase tracking-wider font-mono"
                                     >
-                                        <span className="font-mono text-[10px] opacity-20">0{footerLinks.indexOf(link) + 1}</span>
-                                        {link.name}
-                                        <ArrowUpRight size={14} className="opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all" />
+                                        <span className="text-[10px] text-[#D4AF37]/60">0{idx + 1}</span>
+                                        <span>{link.name}</span>
+                                        <ArrowUpRight size={13} className="opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all text-[#D4AF37]" />
                                     </Link>
                                 </li>
                             ))}
@@ -74,60 +80,57 @@ export default function Footer() {
                     </div>
 
                     {/* Column 3: Collections */}
-                    <div className="space-y-8 col-span-1">
-                        <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/20">COLLECTIONS</h4>
-                        <ul className="footer-nav-list">
-                            <li className="text-sm text-white/60 hover:text-white transition-colors cursor-pointer capitalize">CICATRICE</li>
-                            <li className="text-sm text-white/60 hover:text-white transition-colors cursor-pointer capitalize">GBOYA</li>
-                            <li className="text-sm text-white/60 hover:text-white transition-colors cursor-pointer capitalize">NICKOLO</li>
-                            <li className="text-sm text-white/60 hover:text-white transition-colors cursor-pointer capitalize">BOLINGO</li>
+                    <div className="space-y-4 col-span-1">
+                        <h4 className="text-[10px] font-bold font-mono uppercase tracking-[0.35em] text-[#D4AF37]">
+                            COLLECTIONS 2026
+                        </h4>
+                        <ul className="space-y-3 font-mono text-xs text-[#A39E93]">
+                            <li className="hover:text-white transition-colors cursor-pointer uppercase tracking-wider">CICATRICE • 240g/m²</li>
+                            <li className="hover:text-white transition-colors cursor-pointer uppercase tracking-wider">GBOYA • Sérigraphie</li>
+                            <li className="hover:text-white transition-colors cursor-pointer uppercase tracking-wider">NICKOLO • Caps 3D</li>
+                            <li className="hover:text-white transition-colors cursor-pointer uppercase tracking-wider">BOLINGO • Capsule</li>
                         </ul>
                     </div>
 
                     {/* Column 4: Contact & Social */}
-                    <div className="space-y-8 col-span-2 md:col-span-1">
-                        <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/20">CONTACT</h4>
-                        <div className="footer-nav-list">
-                            <a href="mailto:hello@paroledaine.com" className="group block space-y-3">
-                                <span className="text-[10px] font-mono text-white/20 block">EMAIL</span>
-                                <span className="text-sm text-white/60 group-hover:text-white transition-colors">hello@paroledaine.com</span>
+                    <div className="space-y-4 col-span-1 md:col-span-1">
+                        <h4 className="text-[10px] font-bold font-mono uppercase tracking-[0.35em] text-[#D4AF37]">
+                            CONTACT & SOCIAL
+                        </h4>
+                        <div className="space-y-4">
+                            <a href="mailto:hello@paroledaine.com" className="group block">
+                                <span className="text-[9px] font-mono text-[#A39E93] block uppercase tracking-widest">Service Client</span>
+                                <span className="text-xs font-mono text-white group-hover:text-[#F4E3A1] transition-colors">hello@paroledaine.com</span>
                             </a>
-                            <div className="space-y-4">
-                                <span className="text-[10px] font-mono text-white/20 block">SOCIAL</span>
-                                <div className="flex gap-4">
-                                    {socialLinks.map((social) => (
-                                        <Link
-                                            key={social.name}
-                                            href={social.href}
-                                            className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white transition-all duration-500"
-                                        >
-                                            {social.icon}
-                                        </Link>
-                                    ))}
-                                </div>
+                            <div className="flex gap-3 pt-1">
+                                {socialLinks.map((social) => (
+                                    <Link
+                                        key={social.name}
+                                        href={social.href}
+                                        className="w-10 h-10 rounded-full border border-white/10 bg-[#0F0F14] flex items-center justify-center text-[#A39E93] hover:text-[#D4AF37] hover:border-[#D4AF37] transition-all duration-300 shadow-md"
+                                        aria-label={social.name}
+                                    >
+                                        {social.icon}
+                                    </Link>
+                                ))}
                             </div>
                         </div>
                     </div>
+
                 </div>
 
-                {/* Bottom Bar */}
-                <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-                    <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-                        <p className="text-[10px] uppercase tracking-widest text-white/20">
-                            © {currentYear} Parole d&apos;Aîné<span className="hidden md:inline"> • </span><span className="md:hidden"><br /></span>{t.footer.rights}
-                        </p>
-                        <div className="flex gap-6">
-                            <Link href="/privacy" className="text-[10px] uppercase tracking-widest text-white/20 hover:text-white transition-colors">Privacy Policy</Link>
-                            <Link href="/terms" className="text-[10px] uppercase tracking-widest text-white/20 hover:text-white transition-colors">Terms of Service</Link>
-                        </div>
-                    </div>
+                {/* Bottom Bar (Clean flex layout prevents overlapping text) */}
+                <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#A39E93]">
+                        © {currentYear} Parole d&apos;Aîné • Tous droits réservés
+                    </p>
 
                     <motion.div
-                        initial={{ opacity: 0.2 }}
+                        initial={{ opacity: 0.7 }}
                         whileHover={{ opacity: 1 }}
-                        className="text-[10px] uppercase tracking-[0.3em] text-white/40"
+                        className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#A39E93]"
                     >
-                        DESIGNED BY <span className="text-white font-bold underline decoration-white/20 underline-offset-4">NEXUS PARTNERS</span>
+                        DESIGNED BY <span className="text-[#D4AF37] font-bold">NEXUS PARTNERS</span>
                     </motion.div>
                 </div>
             </div>

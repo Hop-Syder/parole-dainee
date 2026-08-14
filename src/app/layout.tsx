@@ -9,7 +9,7 @@
  */
 
 import type { Metadata } from "next";
-import { Montserrat, Poppins } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { CartProvider } from "@/context/CartContext";
@@ -17,18 +17,26 @@ import CartDrawer from "@/components/cart/CartDrawer";
 import CheckoutModal from "@/components/cart/CheckoutModal";
 import ProductDetailModal from "@/components/shop/ProductDetailModal";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "600", "700", "800", "900"],
 });
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -62,8 +70,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body className={`${montserrat.variable} ${poppins.variable} antialiased bg-[#050505] text-white selection:bg-white selection:text-black overflow-x-hidden`}>
+    <html lang="fr" className="scroll-smooth">
+      <body className={`${cinzel.variable} ${cormorant.variable} ${outfit.variable} antialiased bg-[#070709] text-white selection:bg-[#D4AF37] selection:text-black overflow-x-hidden relative min-h-screen`}>
         <LanguageProvider>
           <CartProvider>
             {children}

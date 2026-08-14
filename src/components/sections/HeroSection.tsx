@@ -1,9 +1,9 @@
 /**
  * @author @hopsyder
  * @organization Nexus Partners
- * @description Hero Section for Parole d'Aîné with Mobile-First Optimization
+ * @description Hero Section for Parole d'Aîné with Haute Couture Aesthetic & Anti-Overlap Protection
  * @created 2026-01-16
- * @updated 2026-02-14
+ * @updated 2026-08-14
  * 🌐 ceo.nexuspartners.xyz
  * 📧 daoudaabassichristian@gmail.com
  */
@@ -12,7 +12,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ShoppingBag, ArrowRight } from 'lucide-react';
+import { ArrowDown, ShoppingBag, ArrowRight, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
@@ -28,43 +28,47 @@ export default function HeroSection() {
     };
 
     return (
-        <section className="relative min-h-[92vh] md:min-h-screen bg-[#050505] flex items-center justify-center overflow-hidden pt-20 pb-16">
-            {/* Background Image with Depth Gradient */}
+        <section className="relative min-h-[92vh] md:min-h-screen bg-[#070709] flex items-center justify-center overflow-hidden pt-28 md:pt-36 pb-20 md:pb-28">
+            {/* Background Image with Ambient Glows */}
             <div className="absolute inset-0 z-0">
                 <Image
                     src="/acceuil/header.png"
                     alt="Parole d'Aîné Hero Background"
                     fill
-                    className="object-cover opacity-35 select-none scale-105"
+                    className="object-cover opacity-25 select-none scale-105 filter brightness-75 contrast-110"
                     priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-[#050505]" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#070709] via-[#070709]/70 to-[#070709]" />
+                <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/10 rounded-full blur-[140px] pointer-events-none" />
             </div>
 
-            {/* Content Container */}
-            <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center flex flex-col items-center justify-center max-w-5xl">
+            {/* Content Container (Safe Spacing & Padding) */}
+            <div className="container mx-auto relative z-10 text-center flex flex-col items-center justify-center max-w-5xl">
+                
                 {/* Brand Tagline Badge */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-6"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#14141A]/90 border border-[#D4AF37]/30 backdrop-blur-md mb-6 sm:mb-8 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
                 >
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[10px] md:text-xs font-mono tracking-[0.3em] uppercase text-white/90 font-bold">
+                    <Sparkles size={13} className="text-[#D4AF37] animate-pulse" />
+                    <span className="text-[10px] sm:text-xs font-mono tracking-[0.3em] uppercase text-[#F4E3A1] font-semibold">
                         {t.hero.tagline}
                     </span>
                 </motion.div>
 
-                {/* Massive Hero Heading */}
+                {/* Massive Hero Heading (Clean Line Height prevents overlaps) */}
                 <motion.h1
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.15 }}
-                    className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-white tracking-tighter uppercase leading-[0.9] mb-6"
+                    className="font-luxury text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-tight uppercase leading-[1.08] sm:leading-[1.05] mb-6 md:mb-8 text-balance"
                 >
                     {t.hero.brandNameTop} <br className="hidden sm:inline" />
-                    <span className="text-white/30">{t.hero.brandNameBottom}</span>
+                    <span className="gold-gradient-text block sm:inline font-normal">
+                        {t.hero.brandNameBottom}
+                    </span>
                 </motion.h1>
 
                 {/* Subtitle */}
@@ -72,21 +76,21 @@ export default function HeroSection() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.3 }}
-                    className="text-sm sm:text-base md:text-lg text-white/70 font-sans max-w-2xl leading-relaxed mb-10 text-balance"
+                    className="text-sm sm:text-base md:text-lg text-[#A39E93] font-sans-clean max-w-2xl leading-relaxed mb-10 md:mb-12 text-balance px-2"
                 >
                     {t.hero.subtitle}
                 </motion.p>
 
-                {/* Action Buttons (Mobile-first stacked on small screens, row on sm+) */}
+                {/* Action Buttons (Responsive Layout prevents stacking collisions) */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.45 }}
-                    className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+                    className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto px-4"
                 >
                     <Link
                         href="/boutique"
-                        className="w-full sm:w-auto min-h-[52px] px-8 py-4 bg-white text-black font-black text-xs uppercase tracking-widest rounded-xl hover:bg-neutral-200 active:scale-95 transition-all flex items-center justify-center gap-3 shadow-2xl group"
+                        className="w-full sm:w-auto min-h-[54px] px-8 py-4 bg-gradient-to-r from-[#D4AF37] via-[#F4E3A1] to-[#D4AF37] text-black font-bold text-xs uppercase tracking-[0.25em] rounded-xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(212,175,55,0.3)] group"
                     >
                         <ShoppingBag size={16} />
                         <span>{t.hero.ctaShop}</span>
@@ -96,24 +100,25 @@ export default function HeroSection() {
                     <button
                         type="button"
                         onClick={scrollToCollections}
-                        className="w-full sm:w-auto min-h-[52px] px-8 py-4 bg-white/5 border border-white/20 text-white font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center gap-2"
+                        className="w-full sm:w-auto min-h-[54px] px-8 py-4 bg-[#0F0F14]/90 border border-[#D4AF37]/30 text-white font-semibold text-xs uppercase tracking-[0.25em] rounded-xl hover:border-[#D4AF37] hover:bg-[#14141A] active:scale-95 transition-all flex items-center justify-center gap-2"
                     >
                         <span>{t.hero.cta}</span>
-                        <ArrowDown size={14} />
+                        <ArrowDown size={14} className="text-[#D4AF37]" />
                     </button>
                 </motion.div>
 
                 {/* Scroll Indicator */}
                 <motion.div
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.4, y: [0, 8, 0] }}
+                    animate={{ opacity: 0.6, y: [0, 8, 0] }}
                     transition={{ duration: 2, repeat: Infinity, delay: 1 }}
                     onClick={scrollToCollections}
-                    className="hidden md:flex flex-col items-center gap-2 mt-16 cursor-pointer text-white/50 hover:text-white transition-colors"
+                    className="hidden md:flex flex-col items-center gap-2 mt-16 cursor-pointer text-[#A39E93] hover:text-[#D4AF37] transition-colors select-none"
                 >
-                    <span className="text-[9px] font-mono uppercase tracking-widest">Défiler</span>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.3em]">Défiler</span>
                     <ArrowDown size={14} />
                 </motion.div>
+
             </div>
         </section>
     );
