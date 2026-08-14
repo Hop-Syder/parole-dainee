@@ -1,0 +1,6 @@
+{
+  "name": "Parole d'Aîné",
+  "description": "Urban Wear & Creative Design streetwear and design studio in Bénin",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
