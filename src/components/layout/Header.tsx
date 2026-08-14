@@ -55,14 +55,14 @@ export default function Header() {
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-500 ${
+            className={`fixed top-0 left-0 right-0 z-[var(--layer-header)] transition-all duration-500 ${
                 isScrolled
-                    ? 'bg-[#070709]/90 backdrop-blur-2xl border-b border-[#D4AF37]/20 py-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
-                    : 'bg-gradient-to-b from-[#070709]/95 via-[#070709]/60 to-transparent py-5 md:py-7'
+                    ? 'bg-[#070709]/90 backdrop-blur-2xl border-b border-[#D4AF37]/20 py-0 shadow-[0_10px_30px_rgba(0,0,0,0.8)]'
+                    : 'bg-gradient-to-b from-[#070709]/95 via-[#070709]/60 to-transparent py-0'
             }`}
         >
             <div className="container mx-auto">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex min-h-[var(--header-height-mobile)] md:min-h-[var(--header-height-desktop)] items-center justify-between gap-4">
                     {/* Left: Mobile Menu Button & Desktop Navigation */}
                     <div className="flex items-center gap-4">
                         <button
@@ -151,7 +151,7 @@ export default function Header() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -15 }}
                         transition={{ duration: 0.25 }}
-                        className="md:hidden fixed inset-x-0 top-[68px] bg-[#070709]/98 backdrop-blur-2xl border-b border-[#D4AF37]/20 p-6 z-50 shadow-2xl flex flex-col gap-6"
+                        className="absolute inset-x-0 top-full bg-[#070709]/98 backdrop-blur-2xl border-b border-[#D4AF37]/20 p-6 shadow-2xl flex flex-col gap-6"
                     >
                         <nav className="flex flex-col gap-2.5">
                             {navLinks.map((link) => {

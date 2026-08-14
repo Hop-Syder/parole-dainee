@@ -100,7 +100,7 @@ export default function CheckoutModal() {
     return (
         <AnimatePresence>
             {isCheckoutOpen && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+                <div className="fixed inset-0 z-[var(--layer-overlay)] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}

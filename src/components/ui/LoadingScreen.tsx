@@ -21,7 +21,7 @@ export default function LoadingScreen() {
             initial={{ y: 0 }}
             exit={{ y: "-100vh" }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[10000] bg-[#050505] flex items-center justify-center pointer-events-none"
+            className="fixed inset-0 z-[var(--layer-loading)] bg-[#050505] flex items-center justify-center pointer-events-none"
         >
             <div className="relative text-center">
                 <div style={{ transform: 'scale(0.6)' }}>

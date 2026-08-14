@@ -94,7 +94,7 @@ function ProductDetailContent({
             </div>
 
             {/* Scrollable Content (Gallery + Details) */}
-            <div className="flex-1 overflow-y-auto pb-24 md:pb-6">
+            <div className="flex-1 overflow-y-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8 items-start">
                     {/* Left: Gallery (6 cols on lg) */}
                     <div className="lg:col-span-6 space-y-4">
@@ -348,7 +348,7 @@ function ProductDetailContent({
             </div>
 
             {/* Mobile Sticky Bottom Action Bar (Ensures 100% Touch Ergonomics) */}
-            <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 p-4 bg-black/95 backdrop-blur-xl border-t border-white/15 flex items-center justify-between gap-3 shadow-2xl">
+            <div className="md:hidden shrink-0 p-4 bg-black/95 backdrop-blur-xl border-t border-white/15 flex items-center justify-between gap-3 shadow-2xl">
                 <div className="flex flex-col">
                     <span className="text-[10px] text-white/40 uppercase font-mono">Prix total</span>
                     <span className="text-lg font-black font-mono text-white leading-none">
@@ -398,7 +398,7 @@ export default function ProductDetailModal() {
 
     return (
         <AnimatePresence>
-            <div className="fixed inset-0 z-[105] flex items-center justify-center p-0 md:p-6 overflow-y-auto">
+            <div className="fixed inset-0 z-[var(--layer-overlay)] flex items-center justify-center p-0 md:p-6 overflow-y-auto">
                 {/* Backdrop */}
                 <motion.div
                     initial={{ opacity: 0 }}

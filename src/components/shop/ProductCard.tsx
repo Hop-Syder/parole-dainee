@@ -112,7 +112,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                     {product.collection} • {categoryLabel}
                 </span>
 
-                <h3 className="font-luxury text-sm sm:text-base font-bold text-white group-hover:text-[#F4E3A1] transition-colors uppercase leading-snug truncate">
+                <h3 className="font-luxury text-sm sm:text-base font-bold text-white group-hover:text-[#F4E3A1] transition-colors uppercase leading-snug line-clamp-2 min-h-[2.75rem]">
                     {product.name}
                 </h3>
 

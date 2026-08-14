@@ -41,7 +41,7 @@ function ServiceItem({ service, index, isActive, onHover }: ServiceItemProps) {
             <div className="w-full flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4 sm:gap-6 min-w-0">
                     <span className="text-xs sm:text-sm font-mono text-[#D4AF37] font-bold">0{index + 1}</span>
-                    <h3 className={`font-luxury text-xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white transition-transform duration-300 leading-snug truncate ${
+                    <h3 className={`font-luxury text-xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white transition-transform duration-300 leading-tight break-words ${
                         isActive ? 'text-[#F4E3A1]' : 'group-hover:text-white'
                     }`}>
                         {service.title}

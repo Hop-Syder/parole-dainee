@@ -115,16 +115,23 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return () => clearTimeout(timer);
     }, []);
 
-    const openCart = useCallback(() => setIsCartOpen(true), []);
+    const openCart = useCallback(() => {
+        setSelectedProduct(null);
+        setIsCheckoutOpen(false);
+        setIsCartOpen(true);
+    }, []);
     const closeCart = useCallback(() => setIsCartOpen(false), []);
 
     const openCheckout = useCallback(() => {
         setIsCartOpen(false);
+        setSelectedProduct(null);
         setIsCheckoutOpen(true);
     }, []);
     const closeCheckout = useCallback(() => setIsCheckoutOpen(false), []);
 
     const openProductDetail = useCallback((product: Product) => {
+        setIsCartOpen(false);
+        setIsCheckoutOpen(false);
         setSelectedProduct(product);
     }, []);
     const closeProductDetail = useCallback(() => {
@@ -174,6 +181,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
 
         showNotification(`✓ ${product.name} (${chosenSize}) ajouté au panier !`);
+        setSelectedProduct(null);
+        setIsCheckoutOpen(false);
         setIsCartOpen(true);
     }, [showNotification]);
 

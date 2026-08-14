@@ -34,6 +34,14 @@
   /* Header Clearance */
   --header-height-mobile: 72px;
   --header-height-desktop: 88px;
+
+  /* Shared stacking order */
+  --layer-base: 0;
+  --layer-header: 30;
+  --layer-floating-action: 40;
+  --layer-cursor: 50;
+  --layer-overlay: 60;
+  --layer-loading: 70;
 }
 
 /* ========================================
@@ -62,6 +70,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   position: relative;
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
 }
 
 /* Ensure headings never overlap lines */

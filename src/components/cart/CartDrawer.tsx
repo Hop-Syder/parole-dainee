@@ -45,7 +45,7 @@ export default function CartDrawer() {
     return (
         <AnimatePresence>
             {isCartOpen && (
-                <div className="fixed inset-0 z-[100] flex justify-end">
+                <div className="fixed inset-0 z-[var(--layer-overlay)] flex justify-end">
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}

@@ -13,10 +13,12 @@
 import { Phone } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useCart } from '@/context/CartContext';
 
 export default function WhatsAppButton() {
     const [isVisible, setIsVisible] = useState(false);
     const { t, language } = useLanguage();
+    const { isCartOpen, isCheckoutOpen, selectedProduct } = useCart();
     const phoneNumber = '22940146337'; // WhatsApp number
     const messageText = language === 'FR'
         ? 'Bonjour Parole d\'Aîné, je souhaiterais avoir des informations.'
@@ -32,10 +34,14 @@ export default function WhatsAppButton() {
         window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
     };
 
+    if (isCartOpen || isCheckoutOpen || selectedProduct) {
+        return null;
+    }
+
     return (
         <button
             onClick={handleClick}
-            className={`fixed right-6 bottom-6 md:right-8 md:bottom-8 z-[100] 
+            className={`fixed right-6 bottom-6 md:right-8 md:bottom-8 z-[var(--layer-floating-action)]
                 w-12 h-12 md:w-14 md:h-14 bg-white text-black
                 rounded-full shadow-2xl flex items-center justify-center
                 transition-all duration-500 ease-out

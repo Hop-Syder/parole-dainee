@@ -47,7 +47,7 @@ export default function CustomCursor() {
 
     return (
         <motion.div
-            className="fixed top-0 left-0 w-4 h-4 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
+            className="custom-cursor fixed top-0 left-0 w-4 h-4 bg-white rounded-full pointer-events-none z-[var(--layer-cursor)] mix-blend-difference"
             style={{
                 translateX: cursorX,
                 translateY: cursorY,
