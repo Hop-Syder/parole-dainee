@@ -26,9 +26,9 @@
   --color-accent-dark: #14141A;
 
   /* Fonts */
-  --font-luxury: var(--font-cinzel), Georgia, serif;
-  --font-editorial: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-luxury: var(--font-cinzel, Georgia), serif;
+  --font-editorial: var(--font-cormorant, Georgia), serif;
+  --font-sans: var(--font-outfit, system-ui), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 
   /* Header Clearance */

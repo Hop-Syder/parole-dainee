@@ -9,35 +9,12 @@
  */
 
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/cart/CartDrawer";
 import CheckoutModal from "@/components/cart/CheckoutModal";
 import ProductDetailModal from "@/components/shop/ProductDetailModal";
-
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "600", "700", "800", "900"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   title: "Parole d'Aîné - Urban Wear & Creative Design | Abomey-Calavi, Bénin",
@@ -71,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="scroll-smooth">
-      <body className={`${cinzel.variable} ${cormorant.variable} ${outfit.variable} antialiased bg-[#070709] text-white selection:bg-[#D4AF37] selection:text-black overflow-x-hidden relative min-h-screen`}>
+      <body className="antialiased bg-[#070709] text-white selection:bg-[#D4AF37] selection:text-black overflow-x-hidden relative min-h-screen">
         <LanguageProvider>
           <CartProvider>
             {children}
